@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Progress Bar Animation</title>
+
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            padding: 40px;
+            background-color: #f2f2f2;
+        }
+
+        /* Outer bar */
+        .progress-box {
+            width: 300px;
+            height: 25px;
+            background-color: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            align-items: center;
+            margin-left: 400px;
+            margin-top: 300px;            
+        }
+
+        /* Inner filling bar */
+        .progress-fill {
+            height: 100%;
+            width: 0;  /* start from 0% */
+            background-color:red;
+            border-radius: 20px;
+            align-items: center;
+
+            /* Animation applied */
+            animation: fillBar 5s forwards;
+        }
+
+        /* Keyframes for animation */
+        @keyframes fillBar {
+            from {
+                width: 0%;
+            }
+            to {
+                width: 80%;
+            }
+        }
+
+        /* Percentage text */
+        .percent {
+            margin-top: 8px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="progress-box">
+        <div class="progress-fill"></div>
+    </div>
+
+    <div class="percent">80%</div>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Flower Image Gallery</title>
+
+<style>
+body{
+    margin:0;
+    padding:20px;
+    background:#f5f5f5;
+    font-family:Arial, sans-serif;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:15px;
+    max-width:900px;
+    margin:auto;
+}
+
+.gallery div{
+    overflow:hidden;
+    border-radius:10px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:transform 0.4s ease;
+}
+
+.gallery img:hover{
+    transform:scale(1.2);
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>🌸 Flower Image Gallery 🌸</h2>
+
+<div class="gallery">
+    <div>
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946" alt="Flower 1">
+    </div>
+    <div>
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6" alt="Flower 2">
+    </div>
+    <div>
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Flower 3">
+    </div>
+    <div>
+        <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551" alt="Flower 4">
+    </div>
+    <div>
+        <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e" alt="Flower 5">
+    </div>
+    <div>
+        <img src="https://images.unsplash.com/photo-1493244040629-496f6d136cc3" alt="Flower 6">
+    </div>
+</div>
+
+</body>
+</html>

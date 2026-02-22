@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Color Changer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+            transition: background 0.3s; /* smooth change */
+            background-color: bisque;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+            color: black;
+        }
+
+        .red { background: pink; }
+        .blue { background: blue; }
+        .green { background: green; }
+        .purple { background: purple; }
+    </style>
+</head>
+
+<body>
+
+    <h2>Background Color Changer</h2>
+
+    <button class="pink" onclick="changeColor('pink')">pink</button>
+    <button class="blue" onclick="changeColor('blue')">Blue</button>
+    <button class="green" onclick="changeColor('green')">Green</button>
+    <button class="purple" onclick="changeColor('purple')">Purple</button>
+
+    <script>
+        function changeColor(color) {
+            document.body.style.backgroundColor = color;
+        }
+    </script>
+
+</body>
+</html>

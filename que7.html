@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Collapsible Menu</title>
+
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            padding: 40px;
+            background-color: whitesmoke;
+        }
+
+        /* Button style */
+        .btn {
+            padding: 8px 15px;
+            background-color:pink;
+            color:black;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Content box (hidden by default) */
+        .content {
+            display: none;   /* hidden initially */
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            width: 250px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Button to toggle content -->
+    <button class="btn" onclick="toggleMenu()">Show / Hide Menu</button>
+
+    <!-- Collapsible content -->
+    <div class="content" id="menuContent">
+        <p>This is hidden content.</p>
+        <p>You can place menu items or text here.</p>
+    </div>
+
+    <script>
+        // Function to show or hide content
+        function toggleMenu() {
+            var box = document.getElementById("menuContent");
+
+            if (box.style.display === "block") {
+                box.style.display = "none";   // hide
+            } else {
+                box.style.display = "block";  // show
+            }
+        }
+    </script>
+
+</body>
+</html>

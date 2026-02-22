@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Counter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .count {
+            font-size: 40px;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            background-color:pink;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Simple Counter App</h2>
+
+    <!-- Display number -->
+    <div class="count" id="number">0</div>
+
+    <!-- Buttons -->
+    <button onclick="increase()">+1</button>
+    <button onclick="decrease()">-1</button>
+    <button onclick="resetCount()">Reset</button>
+
+    <script>
+        var count = 0;
+        var display = document.getElementById("number");
+
+        function increase() {
+            count++;
+            display.innerText = count;
+        }
+
+        function decrease() {
+            count--;
+            display.innerText = count;
+        }
+
+        function resetCount() {
+            count = 0;
+            display.innerText = count;
+        }
+    </script>
+
+</body>
+</html>

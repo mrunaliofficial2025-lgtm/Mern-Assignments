@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+    <style>
+        body { font-family: Arial; }
+        .error { color: red; font-size: 14px; }
+        input { display: block; margin: 10px 0; padding: 8px; }
+    
+    </style>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form id="myForm">
+    <input type="text" id="name" placeholder="Enter Name">
+    <span id="nameError" class="error"></span>
+
+    <input type="text" id="email" placeholder="Enter Email">
+    <span id="emailError" class="error"></span>
+
+    <input type="password" id="password" placeholder="Enter Password">
+    <span id="passwordError" class="error"></span>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+document.getElementById("myForm").addEventListener("submit", function(event) {
+
+    // Prevent form submission
+    event.preventDefault();
+
+    // Get values
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+
+    // Clear old errors
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("emailError").innerText = "";
+    document.getElementById("passwordError").innerText = "";
+
+    let isValid = true;
+
+    // Name validation
+    if (name === "") {
+        document.getElementById("nameError").innerText = "Name is required";
+        isValid = false;
+    }
+
+    // Email validation
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if (email === "") {
+        document.getElementById("emailError").innerText = "Email is required";
+        isValid = false;
+    } else if (!email.match(emailPattern)) {
+        document.getElementById("emailError").innerText = "Enter valid email";
+        isValid = false;
+    }
+
+    // Password validation
+    if (password === "") {
+        document.getElementById("passwordError").innerText = "Password is required";
+        isValid = false;
+    }
+
+    // If all valid
+    if (isValid) {
+        alert("Form submitted successfully!");
+        document.getElementById("myForm").submit();
+    }
+});
+</script>
+
+</body>
+</html>

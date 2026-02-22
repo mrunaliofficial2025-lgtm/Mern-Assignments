@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+
+    <style>
+        body {
+            font-family:Cambria;
+            text-align: left;
+            margin-top: 60px;
+            text-align: center;
+            background-color:pink;
+
+        }
+
+        .calculator {
+            display: inline-block;
+            padding: 15px;
+            border: 1px solid #1c1b1b;
+            
+        }
+
+        #display {
+            width: 160px;
+            height: 30px;
+            margin-bottom: 10px;
+            text-align: right;
+            padding-right: 5px;
+        }
+
+        button {
+            width: 35px;
+            height: 35px;
+            margin: 3px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 style="font-family: 'Times New Roman', Times, serif;">Calculator</h1>
+
+    <div class="calculator">
+        <!-- Display -->
+        <input type="text" id="display" readonly>
+
+        <br>
+
+        <!-- Number buttons -->
+        <button onclick="addValue('7')">7</button>
+        <button onclick="addValue('8')">8</button>
+        <button onclick="addValue('9')">9</button>
+        <button onclick="addValue('/')">/</button>
+        <br>
+
+        <button onclick="addValue('4')">4</button>
+        <button onclick="addValue('5')">5</button>
+        <button onclick="addValue('6')">6</button>
+        <button onclick="addValue('*')">*</button>
+        <br>
+
+        <button onclick="addValue('1')">1</button>
+        <button onclick="addValue('2')">2</button>
+        <button onclick="addValue('3')">3</button>
+        <button onclick="addValue('-')">-</button>
+        <br>
+
+        <button onclick="addValue('0')">0</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="addValue('+')">+</button>
+    </div>
+
+    <script>
+        var display = document.getElementById("display");
+
+        function addValue(value) {
+            display.value += value;
+        }
+
+        function calculate() {
+            display.value = eval(display.value);
+        }
+
+        function clearDisplay() {
+            display.value = "";
+        }
+    </script>
+
+</body>
+</html>

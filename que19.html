@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Typing Animation</title>
+
+    <style>
+        body {
+            font-family:cursive;
+            text-align: center;
+            margin-top: 100px;
+            background-color: beige;
+        }
+
+        .text {
+            font-size: 28px;
+            font-weight: bold;
+            border-right: 2px solid black; /* cursor effect */
+            display: inline-block;
+            padding-right: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="text" id="typing"></div>
+
+    <script>
+        var message = "Welcome to our New Project!";
+        var i = 0;
+        var speed = 100; // typing speed in milliseconds
+
+        function typeEffect() {
+            if (i < message.length) {
+                document.getElementById("typing").innerText += message.charAt(i);
+                i++;
+                setTimeout(typeEffect, speed);
+            }
+        }
+
+        // Start typing on page load
+        window.onload = typeEffect;
+    </script>
+
+</body>
+</html>

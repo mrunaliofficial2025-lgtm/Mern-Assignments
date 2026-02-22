@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Navbar Scroll Effect</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: transparent; /* default */
+            transition: background-color 0.3s;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: white;
+            margin-left: 15px;
+        }
+
+        /* Background after scroll */
+        .navbar.active {
+            background-color: #222;
+        }
+
+        .section {
+            height: 1200px;
+            padding-top: 80px;
+            background: linear-gradient(to bottom, #3498db, #2ecc71);
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .links {
+                margin-top: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar" id="navbar">
+        <div><strong>Logo</strong></div>
+
+        <div class="links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 style="margin-left:20px;">Scroll down to see effect</h2>
+    </div>
+
+    <script>
+        var nav = document.getElementById("navbar");
+
+        window.addEventListener("scroll", function () {
+            if (window.scrollY > 60) {
+                nav.classList.add("active");
+            } else {
+                nav.classList.remove("active");
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Button Hover Effect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;   /* center horizontally */
+            align-items: center;       /* center vertically */
+            height: 100vh;
+            background-color:pink;
+        }
+
+    
+        .btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background-color:black;
+            color: white;
+            cursor: pointer;
+
+            /* Smooth animation effect */
+            transition: all 0.3s ease;
+        }
+
+        /* Hover effect */
+        .btn:hover {
+            background-color: #0056b3;   
+            transform: scale(1.1);       
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Button -->
+    <button class="btn">Click </button>
+
+</body>
+</html>

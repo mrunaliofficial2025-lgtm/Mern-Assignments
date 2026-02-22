@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Clock</title>
+
+    <style>
+        body {
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color:beige;
+        }
+
+        .clock {
+            font-size: 40px;
+            font-weight: bold;
+            background: plum;
+            color:mediumvioletred;
+            padding: 15px 25px;
+            display: inline-block;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Digital Clock</h2>
+    <div class="clock" id="time">00:00:00</div>
+
+    <script>
+        function updateClock() {
+            var now = new Date();
+
+            var hours = now.getHours();
+            var minutes = now.getMinutes();
+            var seconds = now.getSeconds();
+
+            // Add 0 if number is less than 10
+            if (hours < 10) hours = "0" + hours;
+            if (minutes < 10) minutes = "0" + minutes;
+            if (seconds < 10) seconds = "0" + seconds;
+
+            document.getElementById("time").innerText =
+                hours + ":" + minutes + ":" + seconds;
+        }
+
+        // Run every second
+        setInterval(updateClock, 1000);
+
+        // Call once immediately
+        updateClock();
+    </script>
+
+</body>
+</html>

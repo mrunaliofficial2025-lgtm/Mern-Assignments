@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Memory Card Game</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .game {
+            display: grid;
+            grid-template-columns: repeat(2, 100px);
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .card {
+            width: 100px;
+            height: 100px;
+            background: #333;
+            color: white;
+            font-size: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Memory Game</h2>
+
+    <div class="game">
+        <div class="card" onclick="flip(this)">?</div>
+        <div class="card" onclick="flip(this)">?</div>
+        <div class="card" onclick="flip(this)">?</div>
+        <div class="card" onclick="flip(this)">?</div>
+    </div>
+
+    <script>
+        var values = ["A", "B", "A", "B"]; // 2 pairs
+        var flippedCards = [];
+        var flippedValues = [];
+
+        function flip(card) {
+
+            var index = Array.from(document.getElementsByClassName("card")).indexOf(card);
+
+            // Prevent flipping already matched or flipped cards
+            if (card.innerText !== "?" || flippedCards.length === 2) return;
+
+            card.innerText = values[index];
+            flippedCards.push(card);
+            flippedValues.push(values[index]);
+
+            if (flippedCards.length === 2) {
+
+                if (flippedValues[0] === flippedValues[1]) {
+                    // Matched
+                    flippedCards = [];
+                    flippedValues = [];
+                } else {
+                    // Not matched - flip back after delay
+                    setTimeout(function () {
+                        flippedCards[0].innerText = "?";
+                        flippedCards[1].innerText = "?";
+                        flippedCards = [];
+                        flippedValues = [];
+                    }, 800);
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
